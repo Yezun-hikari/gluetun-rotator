@@ -1,0 +1,27 @@
+services:
+  gluetun:
+    image: qmcgaw/gluetun
+    cap_add: [NET_ADMIN]
+    devices: ["/dev/net/tun:/dev/net/tun"]
+    environment:
+      # Hier bleibt deine bestehende Provider-Konfiguration.
+      VPN_SERVICE_PROVIDER: ${VPN_SERVICE_PROVIDER}
+    volumes:
+      - ./gluetun/auth/config.toml:/gluetun/auth/config.toml:ro
+    restart: unless-stopped
+
+  gluetun-rotator:
+    build: .
+    network_mode: "service:gluetun"
+    depends_on:
+      gluetun:
+        condition: service_healthy
+        restart: true
+    environment:
+      CHECK_URL: ${CHECK_URL}
+      GLUETUN_API_KEY: ${GLUETUN_API_KEY}
+      USER_AGENT: ${USER_AGENT:-VLC/3.0.20 LibVLC/3.0.20}
+      CHECK_INTERVAL: ${CHECK_INTERVAL:-300}
+      MAX_ROTATIONS: ${MAX_ROTATIONS:-5}
+      COOLDOWN: ${COOLDOWN:-1800}
+    restart: unless-stopped

@@ -1,0 +1,6 @@
+[[roles]]
+name = "rotator"
+routes = ["GET /v1/vpn/status", "PUT /v1/vpn/status", "GET /v1/publicip/ip"]
+auth = "apikey"
+# Erzeugen: docker run --rm qmcgaw/gluetun genkey
+apikey = "HIER_DEN_KEY_EINTRAGEN"
