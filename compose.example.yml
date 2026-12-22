@@ -11,7 +11,7 @@ services:
     restart: unless-stopped
 
   gluetun-rotator:
-    build: .
+    image: ghcr.io/yezun-hikari/gluetun-rotator:latest
     network_mode: "service:gluetun"
     depends_on:
       gluetun:

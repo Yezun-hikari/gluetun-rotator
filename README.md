@@ -7,8 +7,12 @@ Verbindet das VPN von gluetun neu, wenn `CHECK_URL` mit HTTP 403 antwortet. Pyth
 1. Key erzeugen: `docker run --rm qmcgaw/gluetun genkey`
 2. `gluetun/auth/config.toml.example` nach `gluetun/auth/config.toml` kopieren und den Key eintragen. Gibt es schon eine `config.toml`, nur den `[[roles]]`-Block anhängen.
 3. `.env.example` nach `.env` kopieren und ausfüllen.
-4. Den Dienst `gluetun-rotator` und das Volume aus `compose.example.yml` in **dieselbe** Compose-Datei wie dein gluetun übernehmen (`build:` zeigt auf diesen Ordner).
-5. `docker compose up -d --build`, dann `docker compose logs -f gluetun-rotator`.
+4. Den Dienst `gluetun-rotator` und das Volume aus `compose.example.yml` in **dieselbe** Compose-Datei wie dein gluetun übernehmen.
+5. `docker compose up -d`, dann `docker compose logs -f gluetun-rotator`.
+
+## Image und Updates
+
+`ghcr.io/yezun-hikari/gluetun-rotator` (amd64, arm64), gebaut bei jedem GitHub-Release. Aktualisieren: `docker compose pull gluetun-rotator`, dann `docker compose up -d`.
 
 ## Variablen
 
